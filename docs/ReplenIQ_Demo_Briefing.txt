@@ -1,0 +1,70 @@
+Text extraction of the three-slide demo briefing. Team-name spelling aligned with the official report. Original slide layout is not preserved.
+
+REPLENIQ  /  ICS487 TEAM 7
+ReplenIQ: Intelligent Inventory Planning
+ICS487  •  Team 7  |  December 2026  |  Demo briefing
+1
+AI-Based Inventory Decision Support
+Under Demand Uncertainty
+When to replenish? How much? Which policy?
+One SKU. A transparent cost–service trade-off. A human planner makes the final decision.
+SKU 85123A
+WHITE HANGING
+HEART T-LIGHT HOLDER
+UCI Online Retail II
+UK online retailer
+Naif Alfareed · Azzam Alalwani · Abdulaziz Alhazmi
+30–40 seconds: introduce the single SKU, the manager's replenishment decision and the human-in-control objective.
+
+---
+
+REPLENIQ  /  ICS487 TEAM 7
+From data to an explainable recommendation
+ICS487  •  Team 7  |  December 2026  |  Demo briefing
+2
+01
+Verified data
+Clean SKU sales
+02
+Forecast
+Damped Holt
+03
+Uncertainty
+42 as-of residuals
+04
+Simulation
+50 shared paths
+05
+Decision
+Filter → rank
+Forecast validation: chronological comparison (34 weeks)
+Holt WAPE 47.42%
+Seasonal naive WAPE 83.94%
+October Holt reference: 47.30%. Local result differs beyond tolerance; uncertainty remains substantial.
+40–50 seconds: explain the data → forecast → uncertainty → simulation → selection chain; the forecast is imperfect and the search is bounded. Both policies see identical demand paths.
+
+---
+
+REPLENIQ  /  ICS487 TEAM 7
+Results & live demo
+ICS487  •  Team 7  |  December 2026  |  Demo briefing
+3
+Recommended (Q,r)
+2,344.69
+Cost units/path · Q=701, r=701
+Pooled fill
+95.0013%
+Target: 95%
+Below-target paths
+32%
+Individual demand paths
+Cost per path (lower is better)
+Q,r
+2,344.69
+T,S
+3,700.62
+Periodic alternative (T=1, S=1226)
+97.7875% pooled fill
+10% of paths below target
+36.6% lower cost for Q,r, with less resilience.
+40–50 seconds: highlight the lower cost and narrow service margin of (Q,r); the alternative provides higher service. Switch to the live app to demonstrate what-if, human decision and validation.

@@ -1,0 +1,322 @@
+Text extraction of the revised Word report (v2). Original table layout and editable diagrams are not preserved in this extraction. Similarity check and team sign-off remain pending.
+
+King Fahd University of Petroleum & Minerals
+ICS 487 – Intelligent Decision Support Systems | Term 261
+AI-Based Inventory Decision Support Under Demand Uncertainty
+نظام ذكي لدعم قرارات إدارة المخزون في ظل عدم اليقين في الطلب
+ReplenIQ – Final Project Report
+Team 7: Azzam Alalwani, Abdulaziz Alhazmi, Naif Alfareed
+December 2026
+Summary
+This project develops an intelligent decision support system for replenishing a single decorative giftware product under uncertain demand. The system uses the UCI Online Retail II transaction dataset and focuses on stock code 85123A, WHITE HANGING HEART T-LIGHT HOLDER. It combines weekly demand forecasting, empirical demand scenarios, a daily inventory simulation and a constrained search over two inventory policies: continuous review (Q,r) and periodic review (T,S). The inventory planner supplies the operating assumptions and service target, examines the recommended policy and its alternatives, and retains the final decision.
+Under the default assumptions, 17 of 30 tested configurations satisfy a 95% pooled fill-rate target over 50 simulated eight-week demand paths. The recommended (Q,r) configuration, Q = 701 and r = 701, achieves 95.0013% fill at an expected cost of 2,344.69 cost units per path. The best feasible periodic configuration achieves 97.7875% at 3,700.62. A separate replay on 197 later operating days gives 93.18% and 95.25%, respectively. The cheaper recommendation is therefore not a guarantee of future service. ReplenIQ implements an interactive what-if workflow, explains the cost–service trade-off, and requires human approval or a deliberate override. The software release records 49 passing regression tests and browser verification. The results are conditional on assumed inventory conditions; historical sales are a proxy for demand, not observed inventory performance.
+1. Introduction
+An inventory planner needs to decide when to replenish an item and how much to order. Holding more stock can reduce shortages but increases carrying cost; ordering more frequently can reduce stock exposure but raises ordering cost. These decisions become difficult when future demand varies and the lead time between ordering and receiving stock is nonzero. A demand forecast alone does not determine the policy that provides an acceptable trade-off between cost and service.
+The original broad project idea was narrowed to one named, non-perishable decorative giftware SKU. The source is a UK non-store online retailer rather than a specified warehouse or physical shop [1]. The choice of a durable item avoids introducing expiry and spoilage mechanisms that are not present in the available data. The selected product has frequent observed sales and substantial daily variation: the cleaned record contains 93,254 units over 604 retailer-active days, including 603 days with positive SKU sales. Its daily coefficient of variation is about 1.199. Large observed transactions may be consistent with the wholesale component of the retailer, but the dataset does not establish the causes of individual demand spikes.
+The decision maker is a replenishment planner responsible for one assumed inventory decision point. The decision is to choose a policy and its parameters given the available sales history, operating assumptions and minimum service level. We do not identify an actual warehouse, reconstruct an actual stock ledger, or infer historical unmet demand from the transactions. The project is a working decision-support prototype, not a deployed procurement system.
+1.1 Existing approaches and the decision gap
+Classical inventory control distinguishes fixed-quantity reorder-point policies from periodic order-up-to policies [2]. An analytical rule can provide useful starting parameters, but simple stationary assumptions do not represent every observed demand pattern or the interaction between inventory position, outstanding orders and lead time. Molinaro et al. [3] describe an interactive DSS for the (r,Q) inventory policy. Sá et al. [4] address inventory-policy selection and cost–service trade-offs in a data-driven DSS. These studies motivate interactive comparison rather than a recommendation that hides its assumptions.
+For this project, the forecasting component is deliberately separate from the decision component. Damped trend exponential smoothing [5] gives a transparent forecast based on the observed weekly series. Empirical residual sampling represents forecast uncertainty, while a lost-sales simulator evaluates the consequences of policy parameters. The contribution is the integration of these components in one explainable decision process for the selected SKU, not a claim that the methods themselves are novel or that the search solves all possible inventory problems.
+2. Objectives
+The primary objective is to support the planner in selecting a low-cost replenishment setting that meets a manager-defined service constraint under uncertain demand. The implemented objectives are as follows:
+Prepare reproducible daily and weekly observed-sales series for the named SKU, including explicit treatment of duplicate and cancellation records.
+Evaluate a forecasting method against a simple chronological benchmark and use development-only forecast errors to construct future demand paths.
+Implement and compare (Q,r) and (T,S) replenishment policies under the same demand scenarios, lead times, initial stock and cost assumptions.
+Recommend the lowest-cost tested feasible configuration and explain the evidence, alternatives, residual risks and cases in which no configuration satisfies the target.
+Provide an interactive what-if process with human control, and evaluate the default policies on a separate later observed-sales replay.
+3. Proposed approaches
+3.1 Decision formulation
+For each candidate policy j, let N be the number of demand paths, O(j,k) the number of orders on path k, and H(j,k) the sum of end-of-day on-hand inventory across that path. K is the fixed cost per order and h is the holding cost per unit per operating day. The objective is to minimize the expected ordering and holding cost over the tested configurations:
+C(j) = (1/N) Σₖ [K × O(j,k) + h × H(j,k)]
+Let D(j,k) be the total demand and U(j,k) the units served on the path. The pooled fill rate F(j) is the fraction of all demanded units supplied immediately from stock:
+F(j) = Σₖ U(j,k) / Σₖ D(j,k)
+The planner chooses a minimum fill target τ. The search selects the candidate with minimum C(j) subject to F(j) ≥ τ, within the evaluated grid. If aggregate demand is zero, fill is undefined and the service constraint is not satisfied. If no candidate passes, the system reports infeasibility rather than relaxing the constraint silently. The model contains no actual shortage-cost estimate because the source does not provide one; unmet demand is represented through the service constraint and separately reported risk metrics.
+3.2 Data acquisition and preparation
+The original UCI workbook contains 1,067,371 transaction rows [1]. It includes invoice number, stock code, description, quantity, invoice date, unit price, customer identifier and country. The forecast uses the cleaned quantity and date series only. Other fields are used where appropriate for cleaning, such as matching full reversals; they are not predictors of demand. Selling price is not interpreted as ordering or holding cost.
+The pipeline checks the ZIP and workbook hashes, reads both sheets, normalizes stock codes, drops exact duplicate rows and identifies positive sales and cancellation candidates. For a full reversal, the profiler pairs a negative transaction with the most recent previously processed unmatched positive line with matching normalized SKU, customer, quantity and price. This is a heuristic rather than a full inventory reconciliation. Unmatched return records remain diagnostics. Daily totals include every retailer-active date, even when the chosen SKU has no positive sale. Complete trading weeks are used for forecasting; full closures and partial boundary weeks are flagged rather than treated as ordinary zero-demand trading weeks.
+Table 1. Verified data profile for the selected SKU.
+Observed sales cannot reveal customers who were unable to purchase because stock was unavailable. This means observed quantities may understate latent demand. Promotional activity, weather and supplier performance are also unavailable. Consequently, the system forecasts the observed-sales proxy and does not claim to estimate the retailer’s actual unrestricted demand.
+3.3 Forecasting and demand uncertainty
+Damped Holt is an exponential smoothing method that estimates a level and a trend, but reduces the influence of the trend as the forecast horizon increases [5]. This is appropriate as a simple, interpretable baseline for weekly observed sales where indefinite trend extrapolation is undesirable. Let yₜ denote the observed weekly total, ℓₜ the estimated level, bₜ the estimated trend and φ the damping factor. The forecast at horizon h follows the standard damped trend expression:
+ŷₜ₊ₕ = ℓₜ + (φ + φ² + … + φʰ)bₜ
+The model is fitted using statsmodels Holt with damped_trend enabled, estimated initialization and optimized parameters. Predictions are clipped at zero for scenario construction. A prior-year seasonal-naive method serves as the forecast benchmark. Both methods are compared over 34 common chronological evaluation weeks using mean absolute error (MAE) and weighted absolute percentage error (WAPE):
+MAE = (1/n) Σ |yₜ − ŷₜ|     ;     WAPE = 100 × Σ |yₜ − ŷₜ| / Σ yₜ
+The retrospective forecast benchmark and the scenario calibration are separate procedures. For the latter, the fixed planning origin is 11 April 2011. Only complete development trading weeks are used. Beginning with 26 weeks of history, each one-step forecast uses transactions available at the start of the target week, and its residual uses the observed-sales proxy available by the end of that week. This as-of procedure prevents later cancellations or holdout observations from revising earlier inputs or residuals. It yields 42 signed development residuals, which are used to represent uncertainty rather than treating the forecast as exact.
+For each of 50 paths, the system samples signed development residuals independently with replacement around the eight-week fixed-origin forecast. The resulting weekly totals are rounded to integers and clipped at zero. The most common development operating-week pattern defines the simulated calendar. Historical weekday share vectors from that pattern are sampled and the weekly total is distributed to operating days by largest-remainder allocation. Ties favor the earlier weekday, and a zero-unit development week uses uniform shares. This preserves the weekly total, avoids negative quantities and keeps lead time and holding cost in operating-day units. All candidate policies receive the same seeded paths (seed 487), so differences in performance are attributable to their settings rather than different demand draws.
+4. Design and implementation / simulation
+4.1 System architecture and knowledge representation
+The system separates acquisition, forecasting, scenario construction, simulation, constrained search and interaction. Its knowledge is represented by the cleaned sales time series, the estimated forecasting model, empirical residuals, manager-supplied assumptions, the two replenishment rules and explicit feasibility conditions. It is model-driven: decision reasoning consists of testing alternatives and checking constraints, not an LLM generating unverified advice or an independent production-rule inference engine.
+Figure 1. Implemented decision-support pipeline.
+The chronological observed-sales holdout is kept outside scenario calibration and policy selection. After the two default family settings are selected, the frozen settings are replayed on the later observed-sales series. The results are displayed independently of the active what-if run. This separation supports evaluation without tuning the original recommendation on the replay outcome.
+4.2 Daily inventory simulator
+A simulation state contains on-hand stock and outstanding orders with their quantities and due dates. At the beginning of each operating day, due orders arrive. Demand is then served from available stock; any unmet units are lost rather than backordered. Holding cost is charged on the remaining on-hand stock at the end of the day. The policy checks inventory position after demand and holding cost have been processed. Inventory position is on-hand stock plus outstanding replenishments; no backorders are included in this lost-sales model.
+IP = on-hand inventory + outstanding order quantities
+For continuous review (Q,r), which is approximated by a daily check, if IP ≤ r, the system places one fixed order of Q units. For periodic review (T,S), reviews take place every T operating days, beginning on day T, and the order quantity is max(0, S − IP). A positive order placed at the end of day d is received at the beginning of day d + L, where L is the lead time in operating days. Lead time is at least one operating day. Opening deliveries, if specified in the configuration, are received according to their due dates and do not incur a new fixed ordering fee.
+Figure 2. Daily event order used by both policies.
+The event order is important. An order due in two operating days cannot be used to serve demand on the day it is placed. Stock remaining on the shelf alone is not the reorder signal when replenishments are already in transit. Table 2 shows the first four operating days of one saved default (Q,r) trace with Q = r = 701, opening inventory 700 and lead time two. This trace is an actual scenario output, not a hypothetical classroom example.
+Table 2. First four days of the recorded continuous-review trace.
+On day 1, 608 units remain and IP is below 701, so an order is placed for day 3. On day 2, only 58 units are physically available at day end, but IP is 759 because the earlier order is still outstanding. No new order is needed. On day 4, the 78 units available serve only part of demand and 342 units are lost. The outstanding 701 units contribute to IP; equality with the threshold triggers another order. This illustrates why the simulator tracks delivery timing and inventory position, and why meeting an average service constraint does not prevent every shortage.
+4.3 Candidate construction and decision reasoning
+The candidate grid is generated from μ, mean daily observed sales over complete development trading weeks. Batch sizes are rounded from two, four and seven mean-demand days. Reorder-point coverage is lead time plus one of five buffer values. Periodic review intervals are one, three and five operating days, and order-up-to coverage includes both lead time and review interval plus a buffer. Quantities are rounded to at least one unit and duplicate candidates are removed.
+Table 3. Bounded search design.
+Each candidate is scored on the identical scenario bank. The decision procedure first validates the inputs and calculates service and cost. It discards candidates below the pooled fill target, ranks the remaining candidates by expected cost using exact decimal cost rates applied to integer event totals, and uses lower scenario-miss frequency, lower average on-hand stock and the ascending policy tuple as deterministic tie-breakers. For each policy family, the interface presents its best feasible setting or, if none passes, its highest-fill fallback. An infeasible result has no recommended policy. The bounded grid is a practical search, not a proof of a global optimum.
+4.4 Software tools and implementation
+The implementation uses Python 3.11, pandas and NumPy for numerical processing, statsmodels for forecasting, Calamine for reading the original workbook and Streamlit for the interface. OpenPyXL provides an alternative workbook-reader verification path. The code is organized in separate modules: data.py for source verification and sales preparation; forecast.py and scenarios.py for calibration and path generation; inventory.py for simulation; search.py for candidate scoring and ranking; run.py for reproducible CLI outputs; repleniq.py and repleniq_state.py for the interface and shared session state. Pytest and Playwright support regression and browser testing. Exact package versions and checksums are documented in the release repository [6].
+A verified persistent preparation cache avoids repeating expensive deterministic workbook processing when a compatible cache exists. Its key includes input and implementation identities and relevant dependencies. A shared rebuild lock prevents competing workers from reading the workbook simultaneously. The raw-source verification and rebuild procedure remain available. Cached preparation is not a shortcut that replaces a valid calculation with hardcoded results.
+4.5 Planner interaction and explanation
+The interface has six sections. Overview summarizes the active result; Demand & Forecast presents observed data and forecast performance; Policy Comparison exposes alternatives, full candidate metrics, inventory traces and CSV export; What-if Lab allows assumption changes and reruns; Decision Explanation presents the decision conditions and records human selection; Validation & Evidence presents the frozen replay and scientific limitations. The final interface follows a decision-oriented layout derived from the Figma prototype, but its calculations come from the Python engine.
+Table 4. Default manager assumptions and operating units.
+The recommendation explanation follows the same conditions used in search: which configurations were evaluated, which satisfy the service constraint, which has the lowest cost among them, and what risks remain. The manager can compare policy parameters and metrics side by side. Changing a draft assumption marks results as stale and disables approval and candidate export until a new successful simulation. Blank or invalid input is handled without inventing a new result. A fresh infeasible run disables approval, while an explicit human override remains possible after confirmation of a below-target choice. The warning remains visible beside the recorded decision. Approval, override and decline are session-only decisions and never place real orders.
+5. Analysis and discussion of outcomes
+5.1 Evaluation design
+The evaluation distinguishes three questions. First, does the forecast provide a useful baseline for uncertain demand? Second, does the simulation and constrained search produce a transparent cost–service choice on matched demand paths? Third, do frozen settings remain effective on later observed sales? Forecast error alone is insufficient to validate the inventory decision. We therefore compare both policy families using the same scenario bank and independently replay their selected default settings on later observations. Regression tests assess implementation correctness and reproducibility, not real-world business impact.
+5.2 Forecast results
+Table 5. Chronological retrospective forecast benchmark (34 common weeks).
+The local Holt model reduces MAE by approximately 43.5% relative to the selected seasonal-naive benchmark. Its WAPE is about 36.52 percentage points lower, but 47.42% remains substantial error. It is therefore reasonable to model demand uncertainty rather than plan from a point forecast alone. The October reference comparison fails its specified tolerances (0.05 units for MAE and 0.05 percentage points for WAPE). The local results are used in the current model and the mismatch is retained visibly; it is not corrected by manually substituting the October figures. These are forecast errors, not service levels or inventory accuracy.
+5.3 Default policy experiment
+The default experiment evaluates 30 configurations across 50 common demand paths of eight weeks. The bank contains 237,923 demand units over all paths. Of the 15 candidates in each family, 11 continuous-review and 6 periodic-review settings meet the pooled target. Table 6 compares the least-cost feasible configuration of each family using the actual December 5 results. The cost unit is abstract because operating cost data are not in the dataset.
+Table 6. Default simulated policy outcomes (50 paths).
+The continuous setting is selected because it is the lowest-cost tested candidate satisfying the pooled target. Its expected cost is 36.6% lower than that of the periodic alternative, mainly because it places fewer orders and holds less stock. The alternative supplies 6,629 more units across the simulated paths and reduces the fraction of below-target paths from 32% to 10%. The extra expected cost is approximately 1,355.93 cost units per path. The recommendation passes the pooled constraint by only 0.0013 percentage points; the UI must not present this as a strong margin of safety.
+Pooled fill rate, scenario miss and stockout-day fraction describe different risks. The pooled metric weights units rather than paths. A policy can meet 95% across all demand units while many individual paths fail 95%. The scenario-miss fraction reports that frequency, whereas the stockout-day fraction reports days containing unmet demand. The planner may choose the higher-service alternative if the additional cost is acceptable. Neither risk metric is a guaranteed real-world probability.
+5.4 What-if analysis and constraint handling
+Two sensitivity cases test how the recommendation reacts when the planner changes the operating assumptions. First, lead time increases from two to five operating days while the other default settings remain fixed. Second, with lead time still five, the starting inventory is reduced to zero and the required pooled target increases to 100%. Each case evaluates the same 30 candidate configurations in terms of the grid rules; their numeric parameter values may change when lead time changes. The demand bank remains common in these three cases because seed, scenario count and forecasting inputs are unchanged.
+Table 7. Recorded what-if experiments.
+When lead time increases, the reorder point increases from 701 to 2,102 units while the order quantity remains 701. The expected cost increases by about 97.1%. The system therefore illustrates a meaningful consequence of longer replenishment delays: more coverage is needed to achieve the same service requirement. In the extreme case, even the best tested setting falls well short of 100%. The target is a hard constraint, not a preference that can be overridden by a lower cost weight. The system provides an explicit infeasible state, a possible warned human selection and the option to revise assumptions. It does not claim no feasible policy exists outside the tested grid.
+5.5 Frozen historical replay
+The default family settings are frozen before scoring the later observed-sales path from 11 April through 4 December 2011 (197 retailer-active operating days). Both policies start from the same assumed inventory and cost conditions. The replay contains 23,340 observed-sales proxy units. We do not refit or retune the policy settings on these outcomes.
+Table 8. Counterfactual replay on later observed sales.
+The replay provides evidence that the lower-cost continuous policy may not deliver sufficient service under a different realized demand sequence. The periodic setting meets the replay target, but its cost per operating day is higher. Compared with the continuous setting, its replay fill is approximately 2.07 percentage points higher. Costs per day, rather than total path costs, are used to describe the longer replay duration. This is a counterfactual test under assumed inventory conditions, not observed historical fulfillment or a measurement of actual retailer costs. The replay is a single later path and cannot establish the true probability of service failure.
+5.6 Software verification and reproducibility
+The frozen release v1.1.0-demo records 49 passing pytest tests (13.41 seconds in the final release run). The checks include source and calendar preparation, forecasting and scenario generation, inventory event order and conservation, constrained ranking, deterministic scenario reuse, invalid inputs and shared application state. The real-data integration test compared all 90 candidate records at full precision across the default, supplier-delay and service-stress cases, as well as the exported candidate CSV and frozen replay. The CLI regenerated the 93,254-unit profile and the default recommendation from the original workbook. Eight aggregate exports matched byte for byte; the reference-check findings matched after accounting for the archive path and aggregate reference file hash. The October Holt tolerance check remains failed and disclosed.
+Direct Chrome Playwright tests covered all six sections at 1440 × 900 and 1920 × 1080, including valid and blank input, stale-state locks, candidate download, approval, explicit confirmation of below-target override and frozen replay. The main passing run recorded zero browser errors. A later screenshot retake completed the interaction checks but logged a transient Overview product-image 404. The earlier performance measurements showed a populated-cache browser startup of 10.41 seconds versus 75.88 seconds on the original uncached path; a true cold rebuild took 106.92 seconds. The cache helps subsequent starts, not cold computation itself. These are measured development-environment results, not guarantees for other hardware or internet conditions.
+Source code, tests, configuration, aggregate evaluation data, final screenshots, setup instructions and QA records accompany the project [6]. The public copy preserves the frozen scientific code and tests; the original dataset can be downloaded directly from UCI, with expected ZIP and workbook SHA-256 checksums documented in the repository. The public copy excludes internal project history and sensitive identifiers. For reproduction, use Python 3.11, install requirements.txt, prepare the sibling data and provenance files as described in README, run python -m pytest -q, then python -m streamlit run app.py. The published evidence includes the 30-candidate table, daily and weekly aggregates, calibration results, scenario manifest, sample traces, frozen replay and recorded test fixtures. The 49-test claim is based on the release test record, not a new independent run of the public checkout.
+6. Ethical considerations, responsibility and governance
+The system is designed to assist a human decision maker, not act autonomously. The inventory planner is responsible for the assumptions supplied and for selecting or declining a policy. The application reports why the recommendation meets the selected service target and how it compares with the alternative. When no setting is feasible, it clearly reports the failed constraint. A below-target override requires confirmation, and the recorded choice retains a risk warning. No approval or override generates a purchase order. The session decision is not a production audit log; a real deployment would require persistent, access-controlled records, authorization and review procedures.
+Data privacy is addressed by limiting published analytical outputs to aggregated SKU sales and simulated results. Customer identifiers can be used internally to match full cancellation reversals, but individual customer records are not exposed in the interface or release outputs. The application does not create customer profiles, infer personal characteristics, or require user accounts. The original dataset is credited to its source [1]. The representative product illustration is labeled as such; its exact correspondence to the original retailer SKU has not been verified.
+Responsible use also requires accurate communication of evidence. Costs, lead time and initial stock are planner assumptions; the observed-sales proxy is not unrestricted demand. Forecast error and the October reproduction discrepancy remain visible. The simulation uses a fixed seed and records parameters and evidence so results can be reviewed rather than accepted solely on the authority of an AI system. The service constraint is evaluated explicitly and the recommendation is not described as globally optimal or guaranteed. The application cannot establish that the selected policy will benefit an actual retailer without further operational validation.
+7. Limitations and conclusion
+The project uses a single SKU and one assumed inventory decision point. Cancellation matching is heuristic and the dataset lacks stock levels, lost sales, actual costs, supplier capacities and observed lead times. The empirical sampler assumes that development residuals and operating-week patterns provide useful representations of future uncertainty. It may miss dependencies, unusual closures, changes in demand behavior and rare large spikes. The simulator uses fixed lead time and lost sales, without supplier capacity, backordering, warm-up periods or terminal liquidation credit. The bounded parameter grid and 50 paths limit the resolution of the search and the reliability of risk estimates. Future work could incorporate stockout-annotated demand, measured operational costs, uncertain lead times and more diverse demand scenarios, followed by field evaluation.
+ReplenIQ demonstrates an implemented end-to-end intelligent decision support system that turns historical observed sales into a forecast-informed replenishment decision. Its main result is a conditional cost–service trade-off: the continuous policy meets the pooled simulated target at substantially lower expected cost, while the periodic alternative provides stronger service in simulation and in the later replay. The what-if cases and infeasible state show that the decision responds to the planner’s assumptions and enforces the stated constraint. The system provides evidence and alternatives so the human planner can make a reasoned decision, rather than simply accepting an unexplained answer.
+References
+[1] Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
+[2] Silver, E. A., Pyke, D. F., & Thomas, D. J. (2017). Inventory and Production Management in Supply Chains (4th ed.). CRC Press.
+[3] Molinaro, M., Romano, P., Battistutta, M., & Da Re, G. (2019). An interactive DSS to improve decision-making in the (r,Q) policy. IFAC-PapersOnLine, 52(13), 1438–1443. https://doi.org/10.1016/j.ifacol.2019.11.401
+[4] Sá, S., Carvalho, M. S., & Gonçalves, J. N. C. (2025). A decision support system to define new inventory management policies in companies transitioning towards data-driven decision-making. Procedia Computer Science, 263, 25–33. https://doi.org/10.1016/j.procs.2025.07.004
+[5] Hyndman, R. J., & Athanasopoulos, G. (2018). Forecasting: Principles and Practice (2nd ed.), Chapter 7: Exponential smoothing. OTexts. https://otexts.robjhyndman.com/fpp2/exponential-smoothing.html
+[6] ICS487 Team 7. (2026). ReplenIQ: implementation, scientific results and release QA documentation (v1.1.0-demo). https://github.com/NaifAlFareed/ReplenIQ
+Measure
+Value
+Workbook rows
+1,067,371
+Exact duplicate rows removed
+12,133
+Rows after duplicate removal
+1,055,238
+SKU lines after duplicate removal
+5,872
+Matched full reversals
+35
+Unmatched return rows
+100
+Cleaned observed SKU units
+93,254
+Retailer-active / SKU-positive days
+604 / 603
+Complete trading weeks
+102
+UCI transactions → hash verification and cleaning
+↓
+Weekly forecast and as-of development residuals
+↓
+Shared seeded demand paths + planner assumptions
+↓
+Daily inventory simulation for (Q,r) and (T,S)
+↓
+Filter by fill target → rank feasible candidates by cost
+↓
+Explain recommendation → human choice / what-if
+Receive due orders
+↓
+Serve demand from on-hand stock; record unmet units
+↓
+Charge holding cost on end-of-day on-hand stock
+↓
+Compute inventory position including open orders
+↓
+Apply selected reorder or review rule; schedule receipt
+Day
+Received
+Demand
+Served
+Lost
+End stock
+IP before order
+Order / due day
+1
+0
+92
+92
+0
+608
+608
+701 / 3
+2
+0
+550
+550
+0
+58
+759
+0 / –
+3
+701
+681
+681
+0
+78
+78
+701 / 5
+4
+0
+420
+78
+342
+0
+701
+701 / 6
+Family
+Parameter construction
+Default candidate count
+(Q,r)
+Q = round(μ × b), b ∈ {2, 4, 7}; r = round(μ × (L + v)), v ∈ {0.5, 2, 4, 7, 10}
+15
+(T,S)
+T ∈ {1, 3, 5}; S = round(μ × (L + T + v)), same buffer values
+15
+Input
+Default
+Meaning / allowable values
+Lead time
+2
+Operating days; integer 1–30
+Ordering cost
+35
+Cost units per order; nonnegative
+Holding cost
+0.05
+Cost units/unit/operating day; nonnegative
+Opening inventory
+700
+Units; nonnegative integer
+Opening deliveries
+None
+Configuration-defined, not a UI field
+Pooled fill target
+95%
+0–100%
+Seed
+487
+Integer 0–4,294,967,295
+Scenarios / horizon
+50 / 8 weeks
+Integer 1–100 paths; horizon fixed
+Method
+MAE (units/week)
+WAPE
+Damped Holt, local run
+325.51
+47.42%
+Seasonal naive
+576.21
+83.94%
+Damped Holt, October reference
+324.72
+47.30%
+Metric
+Continuous (Q,r)
+Periodic (T,S)
+Parameters
+Q=701, r=701
+T=1, S=1,226
+Pooled fill
+95.0013%
+97.7875%
+Demand served (all paths)
+226,030
+232,659
+Unmet units (all paths)
+11,893
+5,264
+Paths below target
+32% (16/50)
+10% (5/50)
+Stockout-day fraction
+1.92%
+1.17%
+Average on-hand (units)
+875.16
+1,011.38
+Expected orders/path
+6.98
+36.38
+Ordering cost/path
+244.30
+1,273.30
+Holding cost/path
+2,100.39
+2,427.32
+Expected total cost/path
+2,344.69
+3,700.62
+Expected cost/operating day
+48.85
+77.10
+Case
+Selected setting / status
+Pooled fill
+Cost/path
+Default
+Q=701, r=701
+95.0013%
+2,344.69
+Lead time 5
+Q=701, r=2,102
+95.0328%
+4,620.76
+Lead 5, opening 0, target 100%
+No feasible candidate
+87.6763% best
+Not applicable
+Metric
+(Q,r) Q=701, r=701
+(T,S) T=1, S=1,226
+Observed proxy demand
+23,340
+23,340
+Served units
+21,749
+22,231
+Unmet units
+1,591
+1,109
+Fill rate
+93.18%
+95.25%
+Stockout-day fraction
+2.54%
+2.03%
+Average on-hand (units)
+844.69
+995.01
+Total orders
+32
+197
+Total simulated cost
+9,440.15
+16,695.80
+Cost/operating day
+47.92
+84.75
+Meets default 95% target
+No
+Yes

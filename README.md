@@ -58,7 +58,9 @@ See [Demo](docs/DEMO.md), [ReplenIQ integration QA](docs/REPLENIQ_INTEGRATION_QA
 
 ## Academic documents
 
-- [Report (review draft, text)](docs/ReplenIQ_Report_REVIEW.txt)
-- [Three-slide demo briefing (text)](docs/ReplenIQ_Presentation_REVIEW.txt)
+- [Final project report v2 — text extraction](docs/ReplenIQ_Final_Report_v2.txt)
+- [Three-slide demo briefing — text extraction](docs/ReplenIQ_Demo_Briefing.txt)
+
+The report v2 supersedes the earlier review draft. Text extractions are provided for accessibility and code review; they do not preserve the original Office layout, tables or diagrams. The editable Office originals are maintained separately.
 
 This public snapshot excludes private project history and personal identifiers. The scientific engine is version 1.0.1; release testing results are recorded in the QA documentation.
