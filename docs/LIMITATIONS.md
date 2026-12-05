@@ -1,0 +1,8 @@
+# Interpretation and limitations
+
+- UCI records transactions for a UK non-store online retailer. An inventory decision point is an abstraction. Historical stock, replenishment, stockout demand, actual lead times and operating costs are unavailable.
+- The profiler matches full reversals heuristically. Unmatched returns and partial reversals remain unresolved. Retrospective observed series incorporate later reversal information, while policy calibration rebuilds sales with only records before the holdout. The reproduced rolling forecasting benchmark follows the original retrospective cleaning protocol.
+- The forecast uses weekly observed units and damped trend. The verified error is substantial. The empirical scenarios assume independent weekly errors and sample the shape of operating-day sales from development history. Structural demand shifts, future full closures and unusually concentrated daily spikes can differ from those paths.
+- Cost assumptions are expressed in abstract cost units. Orders incur the full fixed placement fee even when received after the horizon. There is no warm-up, liquidation credit, supplier capacity, varying lead time or lost-sales penalty. The service target represents the shortage constraint. Fill and scenario-miss estimates depend on the grid, seed and scenario count.
+- The held-out replay is counterfactual, based on observed sales and assumed inventory conditions. It is a single historical path, with costs per operating day available alongside the total. No historical inventory performance or prospective guarantee follows from the results.
+- Human approval and override are session actions for the demo. The interface has no purchasing integration.

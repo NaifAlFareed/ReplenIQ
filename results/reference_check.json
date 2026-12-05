@@ -1,0 +1,270 @@
+{
+  "archive": "../01. Proposal/online+retail+ii.zip",
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "zip_matches_canonical": true,
+  "workbook_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "profiler_sha256": "4b8faa7b8a4253b705a6259154fd6480d8b7eac0106a73d23c1493d632aa9d09",
+  "reference_sha256": "a22b83f60a0f98ec56b2bc1d74ac18a45cf839444bfd1bd6004aac3716c0be90",
+  "workbook_reader": "calamine",
+  "forecast_reference_passed": false,
+  "checks": {
+    "base_audit.raw_rows": {
+      "actual": 1067371,
+      "reference": 1067371,
+      "tolerance": 0,
+      "passed": true
+    },
+    "base_audit.duplicate_rows_removed": {
+      "actual": 12133,
+      "reference": 12133,
+      "tolerance": 0,
+      "passed": true
+    },
+    "base_audit.rows_after_duplicate_removal": {
+      "actual": 1055238,
+      "reference": 1055238,
+      "tolerance": 0,
+      "passed": true
+    },
+    "base_audit.business_active_days": {
+      "actual": 604,
+      "reference": 604,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.target_raw_lines_after_dedup": {
+      "actual": 5872,
+      "reference": 5872,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.target_positive_candidates": {
+      "actual": 5729,
+      "reference": 5729,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.target_cancel_candidates": {
+      "actual": 135,
+      "reference": 135,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.matched_full_reversals": {
+      "actual": 35,
+      "reference": 35,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.positive_originals_removed_by_pairing": {
+      "actual": 35,
+      "reference": 35,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.unmatched_cancel_or_return_rows": {
+      "actual": 100,
+      "reference": 100,
+      "tolerance": 0,
+      "passed": true
+    },
+    "cancellation_audit.kept_demand_proxy_lines": {
+      "actual": 5694,
+      "reference": 5694,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.business_day_observations": {
+      "actual": 604,
+      "reference": 604,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.positive_business_days": {
+      "actual": 603,
+      "reference": 603,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.zero_sale_business_days": {
+      "actual": 1,
+      "reference": 1,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.total_units": {
+      "actual": 93254,
+      "reference": 93254,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.daily_mean": {
+      "actual": 154.39403973509934,
+      "reference": 154.39403973509934,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_median": {
+      "actual": 106,
+      "reference": 106,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_sd": {
+      "actual": 185.10460589072855,
+      "reference": 185.10460589072855,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_cv": {
+      "actual": 1.198910309026959,
+      "reference": 1.198910309026959,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_p90": {
+      "actual": 314.4000000000001,
+      "reference": 314.4000000000001,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_p95": {
+      "actual": 420,
+      "reference": 420,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_p99": {
+      "actual": 907.6400000000003,
+      "reference": 907.6400000000003,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.daily_max": {
+      "actual": 2102,
+      "reference": 2102,
+      "tolerance": 1e-7,
+      "passed": true
+    },
+    "series_stats.calendar_week_rows_after_grid": {
+      "actual": 106,
+      "reference": 106,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.complete_boundary_weeks": {
+      "actual": 104,
+      "reference": 104,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.full_closure_weeks": {
+      "actual": 2,
+      "reference": 2,
+      "tolerance": 0,
+      "passed": true
+    },
+    "series_stats.model_eligible_complete_trading_weeks": {
+      "actual": 102,
+      "reference": 102,
+      "tolerance": 0,
+      "passed": true
+    },
+    "holdout_start": {
+      "actual": "2011-04-11",
+      "reference": "2011-04-11",
+      "tolerance": 0,
+      "passed": true
+    },
+    "holdout_end": {
+      "actual": "2011-11-28",
+      "reference": "2011-11-28",
+      "tolerance": 0,
+      "passed": true
+    },
+    "n_holdout_weeks_compared": {
+      "actual": 34,
+      "reference": 34,
+      "tolerance": 0,
+      "passed": true
+    },
+    "damped_holt.MAE": {
+      "actual": 325.50698363956013,
+      "reference": 324.72157828337413,
+      "tolerance": 0.05,
+      "passed": false
+    },
+    "damped_holt.WAPE_pct": {
+      "actual": 47.417469767545185,
+      "reference": 47.3030576762413,
+      "tolerance": 0.05,
+      "passed": false
+    },
+    "seasonal_naive.MAE": {
+      "actual": 576.2058823529412,
+      "reference": 576.2058823529412,
+      "tolerance": 0.05,
+      "passed": true
+    },
+    "seasonal_naive.WAPE_pct": {
+      "actual": 83.93744644387318,
+      "reference": 83.93744644387318,
+      "tolerance": 0.05,
+      "passed": true
+    }
+  },
+  "profile": {
+    "base_audit": {
+      "raw_rows": 1067371,
+      "duplicate_rows_removed": 12133,
+      "rows_after_duplicate_removal": 1055238,
+      "business_active_days": 604
+    },
+    "cancellation_audit": {
+      "target_raw_lines_after_dedup": 5872,
+      "target_positive_candidates": 5729,
+      "target_cancel_candidates": 135,
+      "matched_full_reversals": 35,
+      "positive_originals_removed_by_pairing": 35,
+      "unmatched_cancel_or_return_rows": 100,
+      "kept_demand_proxy_lines": 5694
+    },
+    "series_stats": {
+      "business_day_observations": 604,
+      "positive_business_days": 603,
+      "zero_sale_business_days": 1,
+      "total_units": 93254,
+      "daily_mean": 154.39403973509934,
+      "daily_median": 106,
+      "daily_sd": 185.10460589072855,
+      "daily_cv": 1.198910309026959,
+      "daily_p90": 314.4000000000001,
+      "daily_p95": 420,
+      "daily_p99": 907.6400000000003,
+      "daily_max": 2102,
+      "calendar_week_rows_after_grid": 106,
+      "complete_boundary_weeks": 104,
+      "full_closure_weeks": 2,
+      "model_eligible_complete_trading_weeks": 102
+    },
+    "weekly_forecast_validation": {
+      "n_holdout_weeks_compared": 34,
+      "holdout_start": "2011-04-11",
+      "holdout_end": "2011-11-28",
+      "seasonal_naive": {
+        "MAE": 576.2058823529412,
+        "RMSE": 726.7683707384922,
+        "WAPE_pct": 83.93744644387318,
+        "sMAPE_pct": 65.91785044339748,
+        "MASE": 1.5220104126807437
+      },
+      "damped_holt": {
+        "MAE": 325.50698363956013,
+        "RMSE": 494.9861649594823,
+        "WAPE_pct": 47.417469767545185,
+        "sMAPE_pct": 46.890806402485886,
+        "MASE": 0.859805555050287
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# ReplenIQ — Demo briefing (3 slides)
+ICS487 Team 7 | December 2026
+
+## 1. Problem and objective
+AI-Based Inventory Decision Support Under Demand Uncertainty. SKU 85123A — WHITE HANGING HEART T-LIGHT HOLDER, UCI Online Retail II. When to replenish, how much, which policy? The human planner makes the final decision.
+
+## 2. How it works
+Verified data → Damped Holt forecast → 42 as-of residuals → 50 shared demand paths → simulation and bounded selection. Chronological forecast benchmark (34 weeks): Holt WAPE 47.42%, seasonal naive 83.94%. October Holt reference 47.30%; the local result differs beyond tolerance.
+
+## 3. Results and live demo
+Default (Q,r): Q=701, r=701, 2,344.69 cost units/path, pooled fill 95.0013% (target 95%), 32% of demand paths below target. Periodic (T,S): T=1, S=1226, 3,700.62 cost units/path, pooled fill 97.7875%, 10% of paths below target. Continuous policy costs 36.6% less under assumed conditions, with less resilience. Now demonstrate what-if analysis, human choice and frozen replay in the application.

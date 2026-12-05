@@ -1,0 +1,11 @@
+{
+  "lead_time": 2,
+  "ordering_cost": 35.0,
+  "holding_cost": 0.05,
+  "initial_inventory": 700,
+  "initial_arrivals": [],
+  "target": 0.95,
+  "seed": 487,
+  "scenario_count": 50,
+  "horizon_weeks": 8
+}

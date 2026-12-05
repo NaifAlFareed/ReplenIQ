@@ -1,0 +1,58 @@
+{
+  "kind": "counterfactual inventory replay on observed sales proxy",
+  "start": "2011-04-11",
+  "end": "2011-12-04",
+  "operating_days": 197,
+  "settings_frozen_from_simulation": {
+    "lead_time": 2,
+    "ordering_cost": 35.0,
+    "holding_cost": 0.05,
+    "initial_inventory": 700,
+    "initial_arrivals": [],
+    "target": 0.95,
+    "seed": 487,
+    "scenario_count": 50,
+    "horizon_weeks": 8
+  },
+  "scenario_bank_sha256": "2998e1b5ed4a0cd04949114c4431656176b0b237e8025c01d74736abfd28741d",
+  "rows": [
+    {
+      "policy": "(Q,r) Q=701, r=701",
+      "family": "Q,r",
+      "scenario_count": 1,
+      "demand": 23340,
+      "served": 21749,
+      "unmet": 1591,
+      "aggregate_fill": 0.9318337617823479,
+      "scenario_miss": 1,
+      "stockout_day_fraction": 0.025380710659898477,
+      "average_on_hand": 844.6852791878173,
+      "expected_orders": 32.0,
+      "ordering_cost": 1120.0,
+      "holding_cost": 8320.15,
+      "expected_cost": 9440.15,
+      "cost_per_day": 47.919543147208124,
+      "feasible": false,
+      "development_scenario_feasible": true
+    },
+    {
+      "policy": "(T,S) T=1, S=1226",
+      "family": "T,S",
+      "scenario_count": 1,
+      "demand": 23340,
+      "served": 22231,
+      "unmet": 1109,
+      "aggregate_fill": 0.9524850042844901,
+      "scenario_miss": 0,
+      "stockout_day_fraction": 0.02030456852791878,
+      "average_on_hand": 995.005076142132,
+      "expected_orders": 197.0,
+      "ordering_cost": 6895.0,
+      "holding_cost": 9800.8,
+      "expected_cost": 16695.8,
+      "cost_per_day": 84.7502538071066,
+      "feasible": true,
+      "development_scenario_feasible": true
+    }
+  ]
+}

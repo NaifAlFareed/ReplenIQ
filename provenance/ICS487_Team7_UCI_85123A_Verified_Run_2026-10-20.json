@@ -1,0 +1,54 @@
+{
+  "base_audit": {
+    "raw_rows": 1067371,
+    "duplicate_rows_removed": 12133,
+    "rows_after_duplicate_removal": 1055238,
+    "business_active_days": 604
+  },
+  "cancellation_audit": {
+    "target_raw_lines_after_dedup": 5872,
+    "target_positive_candidates": 5729,
+    "target_cancel_candidates": 135,
+    "matched_full_reversals": 35,
+    "positive_originals_removed_by_pairing": 35,
+    "unmatched_cancel_or_return_rows": 100,
+    "kept_demand_proxy_lines": 5694
+  },
+  "series_stats": {
+    "business_day_observations": 604,
+    "positive_business_days": 603,
+    "zero_sale_business_days": 1,
+    "total_units": 93254.0,
+    "daily_mean": 154.39403973509934,
+    "daily_median": 106.0,
+    "daily_sd": 185.10460589072855,
+    "daily_cv": 1.198910309026959,
+    "daily_p90": 314.4000000000001,
+    "daily_p95": 420.0,
+    "daily_p99": 907.6400000000003,
+    "daily_max": 2102.0,
+    "calendar_week_rows_after_grid": 106,
+    "complete_boundary_weeks": 104,
+    "full_closure_weeks": 2,
+    "model_eligible_complete_trading_weeks": 102
+  },
+  "weekly_forecast_validation": {
+    "n_holdout_weeks_compared": 34,
+    "holdout_start": "2011-04-11",
+    "holdout_end": "2011-11-28",
+    "seasonal_naive": {
+      "MAE": 576.2058823529412,
+      "RMSE": 726.7683707384922,
+      "WAPE_pct": 83.93744644387318,
+      "sMAPE_pct": 65.91785044339748,
+      "MASE": 1.5220104126807437
+    },
+    "damped_holt": {
+      "MAE": 324.72157828337413,
+      "RMSE": 494.5885100426,
+      "WAPE_pct": 47.3030576762413,
+      "sMAPE_pct": 46.73159112062067,
+      "MASE": 0.8577309578153387
+    }
+  }
+}

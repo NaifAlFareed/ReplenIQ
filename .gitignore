@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.xlsx
+*.zip
+*.tmp
+.cache/
+.baseline/
+releases/
+node_modules/
+.env
+.env.*

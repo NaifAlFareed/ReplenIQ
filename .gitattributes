@@ -1,0 +1,2 @@
+# Preserve the frozen file hashes across Windows and other checkouts.
+* -text

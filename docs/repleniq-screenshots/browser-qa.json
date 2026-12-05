@@ -1,0 +1,868 @@
+{
+  "status": "pass",
+  "stage": "browser interactions 1920x1080",
+  "failure": null,
+  "timings_seconds": {
+    "cold_start_seconds": 106.91943120001815,
+    "persistent_warm_start_seconds": 10.409953300026245,
+    "warm_same_server_1440x900_seconds": 2.536179799993988,
+    "navigation_1440x900_01-overview_seconds": 0.41558500000974163,
+    "section_ready_1440x900_01-overview_seconds": 0.45352530002128333,
+    "navigation_1440x900_02-demand_seconds": 0.36244900000747293,
+    "section_ready_1440x900_02-demand_seconds": 2.2109982999973,
+    "navigation_1440x900_03-policies_seconds": 0.838145199988503,
+    "section_ready_1440x900_03-policies_seconds": 1.2699925000197254,
+    "navigation_1440x900_04-what-if_seconds": 0.520784399996046,
+    "section_ready_1440x900_04-what-if_seconds": 0.7227717000059783,
+    "navigation_1440x900_05-decision_seconds": 0.3038696000003256,
+    "section_ready_1440x900_05-decision_seconds": 0.3782128000166267,
+    "navigation_1440x900_06-validation_seconds": 0.23202749999472871,
+    "section_ready_1440x900_06-validation_seconds": 0.6971064999816008,
+    "warm_same_server_1920x1080_seconds": 2.153581899998244,
+    "navigation_1920x1080_01-overview_seconds": 0.11037220002617687,
+    "section_ready_1920x1080_01-overview_seconds": 0.13346660003298894,
+    "navigation_1920x1080_02-demand_seconds": 0.26255360001232475,
+    "section_ready_1920x1080_02-demand_seconds": 1.7072055999888107,
+    "navigation_1920x1080_03-policies_seconds": 0.501231900008861,
+    "section_ready_1920x1080_03-policies_seconds": 1.2362947999499738,
+    "navigation_1920x1080_04-what-if_seconds": 0.45071020000614226,
+    "section_ready_1920x1080_04-what-if_seconds": 0.5853920999797992,
+    "navigation_1920x1080_05-decision_seconds": 0.34961989999283105,
+    "section_ready_1920x1080_05-decision_seconds": 0.3570823000045493,
+    "navigation_1920x1080_06-validation_seconds": 0.18575280002551153,
+    "section_ready_1920x1080_06-validation_seconds": 0.6207395999808796,
+    "interaction_session_start_1440x900_seconds": 2.4765975999762304,
+    "what_if_browser_1440x900_seconds": 1.06031410000287,
+    "interaction_session_start_1920x1080_seconds": 4.128712100035045,
+    "what_if_browser_1920x1080_seconds": 1.1197351000155322
+  },
+  "checks": [
+    "Six implemented sections captured at 1440x900",
+    "Six Figma V2 sections captured at 1440x900",
+    "Six implemented sections captured at 1920x1080",
+    "Six Figma V2 sections captured at 1920x1080",
+    "1440x900 ? Fresh default approval",
+    "1440x900 ? Stale locks across navigation, supplier-delay run and correct downloaded CSV",
+    "1440x900 ? Blank input and valid custom input executed",
+    "1440x900 ? Service stress, failed-target override, frozen replay and default preset",
+    "1920x1080 ? Fresh default approval",
+    "1920x1080 ? Stale locks across navigation, supplier-delay run and correct downloaded CSV",
+    "1920x1080 ? Blank input and valid custom input executed",
+    "1920x1080 ? Service stress, failed-target override, frozen replay and default preset"
+  ],
+  "browser_errors": [],
+  "geometry": [
+    {
+      "screen": "implemented-1440x900-01-overview",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 274.25,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": {
+        "x": 281,
+        "y": 139.96875,
+        "width": 116,
+        "height": 116,
+        "font": "16px",
+        "foreground": "rgb(28, 43, 58)",
+        "background": "rgb(241, 245, 246)"
+      },
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1440x900-02-demand",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 372.859375,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 2
+    },
+    {
+      "screen": "implemented-1440x900-03-policies",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 327.8125,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 2
+    },
+    {
+      "screen": "implemented-1440x900-04-what-if",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 341.171875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1440x900-05-decision",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 307.421875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1440x900-06-validation",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 309.796875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1440x900-01-overview",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 265.28125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": {
+        "x": 281,
+        "y": 137,
+        "width": 116,
+        "height": 116,
+        "font": "16px",
+        "foreground": "rgb(28, 43, 58)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "chart_count": 1
+    },
+    {
+      "screen": "figma-v2-1440x900-02-demand",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 362.03125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 1
+    },
+    {
+      "screen": "figma-v2-1440x900-03-policies",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 305.59375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1440x900-04-what-if",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 351.8125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1440x900-05-decision",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 299.859375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1440x900-06-validation",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 282.109375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1920x1080-01-overview",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 274.25,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": {
+        "x": 397,
+        "y": 139.96875,
+        "width": 116,
+        "height": 116,
+        "font": "16px",
+        "foreground": "rgb(28, 43, 58)",
+        "background": "rgb(241, 245, 246)"
+      },
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1920x1080-02-demand",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 372.859375,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 2
+    },
+    {
+      "screen": "implemented-1920x1080-03-policies",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 327.8125,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 2
+    },
+    {
+      "screen": "implemented-1920x1080-04-what-if",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 341.171875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1920x1080-05-decision",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 307.421875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1920x1080-06-validation",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 309.796875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1920x1080-01-overview",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 265.28125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": {
+        "x": 397,
+        "y": 137,
+        "width": 116,
+        "height": 116,
+        "font": "16px",
+        "foreground": "rgb(28, 43, 58)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "chart_count": 1
+    },
+    {
+      "screen": "figma-v2-1920x1080-02-demand",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 362.03125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 1
+    },
+    {
+      "screen": "figma-v2-1920x1080-03-policies",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 305.59375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1920x1080-04-what-if",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 351.8125,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1920x1080-05-decision",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 299.859375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "figma-v2-1920x1080-06-validation",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 282,
+        "y": 40.953125,
+        "width": 282.109375,
+        "height": 27.59375,
+        "font": "24px",
+        "foreground": "rgb(23, 40, 56)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1440x900-warned-override",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document_width": 1440,
+      "main_width": 1192,
+      "main_scroll_width": 1192,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 900,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 304,
+        "y": 67.1875,
+        "width": 307.421875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    },
+    {
+      "screen": "implemented-1920x1080-warned-override",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document_width": 1920,
+      "main_width": 1672,
+      "main_scroll_width": 1672,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 248,
+        "height": 1080,
+        "font": "16px",
+        "foreground": "rgb(47, 45, 43)",
+        "background": "rgb(20, 45, 69)"
+      },
+      "title": {
+        "x": 420,
+        "y": 67.1875,
+        "width": 307.421875,
+        "height": 35.390625,
+        "font": "30px",
+        "foreground": "rgb(20, 45, 69)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "image": null,
+      "chart_count": 0
+    }
+  ]
+}
